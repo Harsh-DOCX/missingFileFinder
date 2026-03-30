@@ -1,4 +1,4 @@
-# Missing Parts Finder
+# MissingFileFinder
 
 A simple Python GUI tool to detect missing numbered file parts in a folder (e.g., `file.001`, `video_part_05.mp4`, `archive (23).rar`, etc.).
 
@@ -42,7 +42,7 @@ More advanced filename parsing will be added in future updates, including:
 
 ## How to Use
 
-1. Run the script (`missingFileFinderinder.py`)
+1. Run the script (`missingFileFinder.py`)
 2. Select the folder containing your split/numbered files
 3. Enter the **Total Number of Parts** expected
 4. The tool will show:
