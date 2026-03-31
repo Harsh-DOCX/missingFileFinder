@@ -1,76 +1,114 @@
 # MissingFileFinder
 
-A simple Python GUI tool to detect missing numbered file parts in a folder (e.g., `file.001`, `video_part_05.mp4`, `archive (23).rar`, etc.).
+A simple Python GUI tool to detect missing numbered file parts in a folder
+(e.g., `file.001`, `video_part_05.mp4`, `archive (23).rar`, etc.).
 
-## Features
+---
 
-- Select any folder via GUI
-- Automatically detects numbered parts at the end of filenames
-- Finds missing numbers in a sequence
-- Clean and user-friendly interface using Tkinter
-- Supports various common naming patterns
+## 🚀 Version 1.1.0 (Latest)
 
-## Supported Filename Cases (Current)
+### ✨ What's New
 
-The script currently detects numbers that appear **at the very end** of the filename (before the extension). Examples:
+* Fully converted to **GUI-based tool (Tkinter)**
+* Removed terminal dependency completely
+* Added:
 
-- `movie_part_01.mkv`
-- `data.042.txt`
-- `archive15.zip`
-- `file23`
-- `chapter-007.txt`
-- `image 050.jpg`
-- `backup_099.backup`
+  * File dialog for folder selection
+  * Input dialogs for user input
+  * Message boxes for results
+  * Scrollable output display
+* Now supports **double-click execution** (no terminal needed)
 
-It extracts the **last sequence of digits** in the filename.
+👉 See full updates in Releases section
 
-### Examples of Detected Numbers:
-- `video_part_42.mp4` → detects **42**
-- `file (007).rar` → detects **007**
-- `document-123.pdf` → detects **123**
-- `testfile99` → detects **99**
+---
 
-## Future Improvements (Planned)
+## ✨ Features
 
-More advanced filename parsing will be added in future updates, including:
+* Select any folder via GUI
+* Automatically detects numbered parts at the end of filenames
+* Finds missing numbers in a sequence
+* Clean and user-friendly interface using Tkinter
+* Works without terminal (pure GUI experience)
 
-- Numbers in the middle of filenames (e.g., `part01_of_50.mp4`)
-- Multiple number groups in one filename
-- Different separators and formats
-- Support for padded zeros detection
-- Custom regex patterns via settings
+---
 
-## How to Use
+## 📂 Supported Filename Cases
 
-1. Run the script (`missingFileFinder.py`)
-2. Select the folder containing your split/numbered files
-3. Enter the **Total Number of Parts** expected
-4. The tool will show:
-   - Total expected parts
-   - Parts found
-   - List of missing part numbers (if any)
+The script detects numbers that appear **at the end** of filenames:
 
-## Requirements
+* `movie_part_01.mkv`
+* `data.042.txt`
+* `archive15.zip`
+* `file23`
+* `chapter-007.txt`
+* `image 050.jpg`
+* `backup_099.backup`
 
-- Python 3.x
-- Tkinter (usually comes pre-installed with Python)
+### Examples:
 
-## Installation
+* `video_part_42.mp4` → **42**
+* `file (007).rar` → **007**
+* `document-123.pdf` → **123**
+* `testfile99` → **99**
 
-No installation or dependencies required. 
-Just clone the repo and run the Python file.
+---
+
+## 🖱️ How to Use (Updated)
+
+### ✅ Method 1: Double Click (Recommended)
+
+1. Locate `missingFileFinder.py`
+2. Double-click the file
+3. The GUI will open
+4. Select your folder
+5. Enter total number of parts
+6. View results in the window
+
+---
+
+### 🧑‍💻 Method 2: Run via Command Line
 
 ```bash
-cd C:\Users\userName\path\to\file\folder
 python missingFileFinder.py
 ```
 
-## Note
-This is version 1.0 with basic end-of-filename number detection.
-More filename patterns and options will be supported in upcoming versions.
+---
 
-Made with ❤️ for power users who deal with split archives, video series, and large file collections.
-Feel free to suggest new filename formats you want supported!
+## 📦 Requirements
 
+* Python 3.x
+* Tkinter (comes pre-installed with Python)
 
 ---
+
+## ⚙️ Installation
+
+No installation required.
+
+```bash
+git clone https://github.com/your-username/repo.git
+cd repo
+python missingFileFinder.py
+```
+
+---
+
+## 📌 Notes
+
+* This tool now works completely without terminal interaction
+* Designed for ease of use for non-technical users
+* Just double-click and use
+
+---
+
+## 🔮 Future Improvements
+
+* Numbers in the middle of filenames
+* Multiple number groups support
+* Custom regex patterns
+* Advanced filename parsing
+
+---
+
+Made with ❤️ for power users dealing with split files, archives, and media collections.
