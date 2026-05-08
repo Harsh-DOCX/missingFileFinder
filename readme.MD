@@ -1,114 +1,86 @@
 # MissingFileFinder
 
-A simple Python GUI tool to detect missing numbered file parts in a folder
-(e.g., `file.001`, `video_part_05.mp4`, `archive (23).rar`, etc.).
+Because manually checking 300 file parts is definitely how you wanted to spend your evening.
 
----
+`MissingFileFinder` is a Tkinter desktop app that scans a folder, extracts part numbers from filenames, and tells you what is missing. It also politely points out duplicates and files that forgot to bring numbers at all.
 
-## 🚀 Version 1.1.0 (Latest)
+## Version
 
-### ✨ What's New
+Current version: `1.2.0`
 
-* Fully converted to **GUI-based tool (Tkinter)**
-* Removed terminal dependency completely
-* Added:
+## What Changed in 1.2.0
 
-  * File dialog for folder selection
-  * Input dialogs for user input
-  * Message boxes for results
-  * Scrollable output display
-* Now supports **double-click execution** (no terminal needed)
+1. Promoted from popup-chaos to a proper single-window GUI.
+2. Added scan setup controls in one place (folder, total parts, start number, parse mode).
+3. Added a summary dashboard: Expected, Found, Missing, Duplicates.
+4. Added parse mode options:
+- End number only (recommended)
+- Any number in filename
+5. Added `Copy Missing` to clipboard.
+6. Added export to `.txt` and `.csv`.
+7. Added basic validation and smarter status messages.
+8. Remembers your last settings in `settings.json`, because memory is hard.
 
-👉 See full updates in Releases section
+## Features
 
----
+1. Folder picker with browse support.
+2. Configurable expected range (`start number` + `total parts`).
+3. Missing number detection.
+4. Duplicate number detection.
+5. Count of files with no numeric part.
+6. Scrollable result output panel.
+7. Copy/export actions for results.
 
-## ✨ Features
+## Parse Modes
 
-* Select any folder via GUI
-* Automatically detects numbered parts at the end of filenames
-* Finds missing numbers in a sequence
-* Clean and user-friendly interface using Tkinter
-* Works without terminal (pure GUI experience)
+1. `End number only (recommended)`
+- Extracts only trailing digits from filename stems.
+- Example: `movie_part_042.mkv` -> `42`
 
----
+2. `Any number in filename`
+- Extracts every numeric group in filename stems.
+- Example: `ep12_part03_final.mp4` -> `12, 03`
 
-## 📂 Supported Filename Cases
+## How To Use
 
-The script detects numbers that appear **at the end** of filenames:
+1. Run the app.
+2. Click `Browse` and pick your folder.
+3. Enter `Total Parts` (must be positive).
+4. Enter `Start Number` (integer, usually `1`).
+5. Pick parse mode.
+6. Click `Scan`.
+7. Read the results and pretend this was always under control.
 
-* `movie_part_01.mkv`
-* `data.042.txt`
-* `archive15.zip`
-* `file23`
-* `chapter-007.txt`
-* `image 050.jpg`
-* `backup_099.backup`
-
-### Examples:
-
-* `video_part_42.mp4` → **42**
-* `file (007).rar` → **007**
-* `document-123.pdf` → **123**
-* `testfile99` → **99**
-
----
-
-## 🖱️ How to Use (Updated)
-
-### ✅ Method 1: Double Click (Recommended)
-
-1. Locate `missingFileFinder.py`
-2. Double-click the file
-3. The GUI will open
-4. Select your folder
-5. Enter total number of parts
-6. View results in the window
-
----
-
-### 🧑‍💻 Method 2: Run via Command Line
+## Running It
 
 ```bash
 python missingFileFinder.py
 ```
 
----
+Double-clicking the script also works on systems where `.py` is associated with Python.
 
-## 📦 Requirements
+## Export
 
-* Python 3.x
-* Tkinter (comes pre-installed with Python)
+1. Click `Export`.
+2. Save as `.txt` for human eyes.
+3. Save as `.csv` for spreadsheets and suspiciously serious reporting.
 
----
+## Requirements
 
-## ⚙️ Installation
+1. Python 3.x
+2. Tkinter (usually bundled with Python)
 
-No installation required.
+## Files in Project
 
-```bash
-git clone https://github.com/your-username/repo.git
-cd repo
-python missingFileFinder.py
-```
+1. `missingFileFinder.py` - Main app.
+2. `settings.json` - Auto-generated settings file after first successful scan.
 
----
+## Known Limitations
 
-## 📌 Notes
+1. It does not read your mind.
+2. Parse mode `anywhere` can over-count numbers in complex names (because it does exactly what you asked).
+3. No background threading yet, so very large folders may take a moment.
 
-* This tool now works completely without terminal interaction
-* Designed for ease of use for non-technical users
-* Just double-click and use
+## License
 
----
-
-## 🔮 Future Improvements
-
-* Numbers in the middle of filenames
-* Multiple number groups support
-* Custom regex patterns
-* Advanced filename parsing
-
----
-
-Made with ❤️ for power users dealing with split files, archives, and media collections.
+Use it, fork it, improve it, and spare future-you from filename archaeology.
